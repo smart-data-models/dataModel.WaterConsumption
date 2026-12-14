@@ -1,52 +1,171 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    WaterConsumptionObserved: 
-      $ref: "https://smart-data-models.github.io/dataModel.WaterConsumption/WaterConsumptionObserved/model.yaml#/WaterConsumptionObserved"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.WaterConsumption/WaterConsumptionObserved/swagger.yaml
 info:
-  description:  |
-    The Smart Water Meter model captures water consumption, customer side leak alarms and associated flow rate originating from the smart water meters
   title: WaterConsumptionObserved
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - WaterConsumptionObserved
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WaterConsumption/WaterConsumptionObserved/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WaterConsumption/WaterConsumptionObserved/examples/example-normalized.jsonld"
+  description: The Smart Water Meter model captures water consumption, customer side leak alarms and associated flow rate originating from the smart water meters
+  version: 0.0.2
+externalDocs:
+  description: WaterConsumptionObserved data model
+  url: https://github.com/smart-data-models/dataModel.WaterConsumption/tree/master/WaterConsumptionObserved
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getWaterConsumptionObservedEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - WaterConsumptionObserved
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/WaterConsumptionObserved'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WaterConsumption/WaterConsumptionObserved/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Consumer:Consumer01
+                    type: WaterConsumptionObserved
+                    acquisitionStageFailure: 0
+                    alarmFlowPersistence: Nothing to report
+                    alarmInProgress: 1
+                    alarmStopsLeaks: 0
+                    alarmTamper: 0
+                    alarmWaterQuality: 0
+                    location:
+                      type: Point
+                      coordinates:
+                      - -4.128871
+                      - 50.95822
+                    maxFlow: 620
+                    minFlow: 1
+                    moduleTampered: 1
+                    persistenceFlowDuration: 3h < 6h
+                    waterConsumption: 191051
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WaterConsumption/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WaterConsumption/WaterConsumptionObserved/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Consumer:Consumer01
+                    type: WaterConsumptionObserved
+                    acquisitionStageFailure:
+                      type: Property
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:01
+                      value: 0
+                      observedAt: '2021-05-23T23:14:16.000Z'
+                    alarmFlowPersistence:
+                      type: Property
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:01
+                      value: Nothing to report
+                      observedAt: '2021-05-23T23:14:16.000Z'
+                    alarmInProgress:
+                      type: Property
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:01
+                      value: 1
+                      observedAt: '2021-05-23T23:14:16.000Z'
+                    alarmStopsLeaks:
+                      type: Property
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:01
+                      value: 0
+                      observedAt: '2021-05-23T23:14:16.000Z'
+                    alarmTamper:
+                      type: Property
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:01
+                      value: 0
+                      observedAt: '2021-05-23T23:14:16.000Z'
+                    alarmWaterQuality:
+                      type: Property
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:01
+                      value: 0
+                      observedAt: '2021-05-23T23:14:16.000Z'
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -4.128871
+                        - 50.95822
+                    maxFlow:
+                      type: Property
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:01
+                      value: 620
+                      observedAt: '2021-05-23T23:14:16.000Z'
+                      unitCode: E32
+                    minFlow:
+                      type: Property
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:01
+                      value: 1
+                      observedAt: '2021-05-23T23:14:16.000Z'
+                      unitCode: E32
+                    moduleTampered:
+                      type: Property
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:01
+                      value: 1
+                      observedAt: '2021-05-23T23:14:16.000Z'
+                    persistenceFlowDuration:
+                      type: Property
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:01
+                      value: 3h < 6h
+                      observedAt: '2021-05-23T23:14:16.000Z'
+                      unitCode: HUR
+                    waterConsumption:
+                      type: Property
+                      observedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:Device:01
+                      value: 191051
+                      observedAt: '2021-05-23T23:14:16.000Z'
+                      unitCode: LTR
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WaterConsumption/master/context.jsonld
+components:
+  schemas:
+    WaterConsumptionObserved:
+      $ref: https://smart-data-models.github.io/dataModel.WaterConsumption/WaterConsumptionObserved/model.yaml#/WaterConsumptionObserved
